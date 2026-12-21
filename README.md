@@ -23,6 +23,17 @@ cd frontend; npm run dev                                # open http://localhost:
 
 Restart the first two after changing `.env`.
 
+The site shows the portfolio only. To show the voice assistant too, create `frontend/.env.local` with `VITE_ENABLE_ASSISTANT=true` and restart `npm run dev` (the backend must be running). To show the resume button, put a PDF without your phone number at `frontend/public/resume.pdf`.
+
+## Build the site
+
+```powershell
+cd frontend
+npm run build                                   # assistant off
+$env:VITE_ENABLE_ASSISTANT="true"; npm run build  # assistant on
+docker build -t dhruv-site .                    # then: docker run -p 8080:8080 dhruv-site
+```
+
 ## Check
 
 ```powershell
