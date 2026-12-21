@@ -13,8 +13,8 @@ from fastapi.responses import StreamingResponse
 from livekit import api
 from pydantic import BaseModel, Field
 
-from app.config import LLM_KEY, missing
-from app.limits import RateLimit
+from app.config import LLM_KEY, MAX_CALLS_PER_DAY, MAX_CALLS_PER_HOUR, MAX_CHATS_PER_DAY, missing
+from app.limits import DailyCap, RateLimit
 from app.prompt import build_prompt
 from app.providers.llm import LLM, make_llm
 from app.tools import save_message
@@ -38,10 +38,12 @@ class Note(BaseModel):
 
 
 def create_app(llm: LLM | None = None) -> FastAPI:
-    app = FastAPI(title="Voice portfolio")
-    chat_limit, call_limit, note_limit = RateLimit(30, 600), RateLimit(5, 3600), RateLimit(3, 3600)
+    app = FastAPI(title="Dhruv's portfolio")
+    chat_limit, call_limit, note_limit = RateLimit(30, 600), RateLimit(MAX_CALLS_PER_HOUR, 3600), RateLimit(3, 3600)
+    chat_cap, call_cap = DailyCap(MAX_CHATS_PER_DAY), DailyCap(MAX_CALLS_PER_DAY)
 
     def visitor(request: Request) -> str:
+        # Behind Caddy, uvicorn runs with --proxy-headers so this is the visitor's IP, not the proxy's.
         return request.client.host if request.client else "unknown"
 
     @app.get("/api/health")
@@ -62,6 +64,8 @@ def create_app(llm: LLM | None = None) -> FastAPI:
             raise HTTPException(422, "Send a question of up to 500 characters.")
         if not chat_limit.allow(visitor(request)):
             raise HTTPException(429, "Too many questions. Please try again later.")
+        if not chat_cap.allow():
+            raise HTTPException(429, "The assistant has answered all it can for today. Please email Dhruv instead.")
         if llm is None:
             if missing(LLM_KEY):
                 raise HTTPException(503, f"Chat is not set up: {LLM_KEY} is missing.")
@@ -86,6 +90,8 @@ def create_app(llm: LLM | None = None) -> FastAPI:
             raise HTTPException(503, f"Calls are not set up: missing {', '.join(names)}.")
         if not call_limit.allow(visitor(request)):
             raise HTTPException(429, "Call limit reached. Please try again later.")
+        if not call_cap.allow():
+            raise HTTPException(429, "Calls are full for today. Please use the text chat or email Dhruv.")
         room = f"call-{uuid.uuid4().hex[:12]}"
         token = (
             api.AccessToken(os.environ["LIVEKIT_API_KEY"], os.environ["LIVEKIT_API_SECRET"])

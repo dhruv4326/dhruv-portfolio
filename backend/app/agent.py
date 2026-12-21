@@ -28,7 +28,12 @@ server = AgentServer()
 
 
 def prewarm(proc: JobProcess):
-    proc.userdata["vad"] = silero.VAD.load()
+    # Strict about when speech starts (defaults: 0.5 and 0.05 s), so faint or distant voices and short
+    # noises are not taken as the caller. Lenient about when it stops (0.35, as before), so a short pause
+    # mid-sentence does not end the caller's turn.
+    proc.userdata["vad"] = silero.VAD.load(
+        activation_threshold=0.65, deactivation_threshold=0.35, min_speech_duration=0.25
+    )
 
 
 server.setup_fnc = prewarm
@@ -36,7 +41,7 @@ server.setup_fnc = prewarm
 
 def build_tools(send):
     @function_tool(description=tools.SHOW_PROJECT)
-    async def show_project(project_id: Literal["agentiq", "support-agent", "abstractly"]) -> str:
+    async def show_project(project_id: Literal["agentiq", "support-agent", "abstractly", "shl-recommender"]) -> str:
         result, event = tools.run_tool("show_project", {"project_id": project_id})
         if event:
             await send(event)
@@ -78,8 +83,9 @@ async def entrypoint(ctx: JobContext):
         turn_handling={
             # Decided locally by voice activity, so behaviour is the same wherever LiveKit runs.
             "turn_detection": "vad",
-            # A cough or "hmm" shorter than this does not stop the agent.
-            "interruption": {"mode": "vad", "min_duration": 0.6, "resume_false_interruption": True},
+            # A cough, "hmm" or a single background word does not stop the agent:
+            # it needs 0.6 s of speech and at least 2 transcribed words.
+            "interruption": {"mode": "vad", "min_duration": 0.6, "min_words": 2, "resume_false_interruption": True},
         },
     )
 

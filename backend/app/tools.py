@@ -4,11 +4,14 @@ from datetime import datetime, timezone
 
 from app.config import DB_PATH
 
-PROJECT_IDS = ["agentiq", "support-agent", "abstractly"]
+# Must match the ids in frontend/src/projects.ts and the Literal in agent.py.
+PROJECT_IDS = ["agentiq", "support-agent", "abstractly", "shl-recommender"]
 
 SHOW_PROJECT = (
     "Highlight a project card on the visitor's screen. Use it when you start talking about one project. "
-    "agentiq is the work project, support-agent is the PDF question answering system, abstractly is the research paper chatbot."
+    "agentiq is the work project, support-agent is the PDF question answering system, abstractly is the research paper chatbot, "
+    "shl-recommender is the assessment recommender. "
+    "Call it before you say anything, then answer once after it returns. Never answer both before and after the call."
 )
 LEAVE_MESSAGE = (
     "Save a message for Dhruv. Use it only when the visitor asks to leave a message, after they have given "

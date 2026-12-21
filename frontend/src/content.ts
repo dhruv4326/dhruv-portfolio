@@ -3,7 +3,7 @@
 export const SITE = {
   name: 'Dhruv Saini',
   short: 'Dhruv',
-  role: 'GenAI and backend engineer',
+  role: 'GenAI and Backend Engineer',
   url: 'https://dhruvsaini.in',
 }
 
@@ -33,10 +33,10 @@ export const HERO = {
 
 export const ABOUT = {
   tag: 'About',
-  title: 'Software Engineer Intern (GenAI / Backend)',
+  title: 'Software Engineer (GenAI / Backend)',
   company: 'Prismberry Technologies',
-  when: 'April 2026 to present',
-  text: 'I build AI agents, retrieval systems and the backends behind them.',
+  when: 'April 2026 to Present',
+  text: 'I Build AI Agents, Retrieval Systems And The Backends Behind Them.',
 }
 
 export const AGENTIQ = {

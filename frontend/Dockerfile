@@ -4,8 +4,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-# "true" switches the voice assistant section on. It also needs the backend reachable at /api (not set up here).
-ARG VITE_ENABLE_ASSISTANT=false
+# "false" hides the voice assistant section. When on, the backend must be reachable at /api.
+ARG VITE_ENABLE_ASSISTANT=true
 ENV VITE_ENABLE_ASSISTANT=$VITE_ENABLE_ASSISTANT
 RUN npm run build
 

@@ -1,5 +1,5 @@
 // The ids match PROJECT_IDS in backend/app/tools.py (the agent's show_project tool).
-// Do not rename them. 'shl-recommender' is new and unknown to the backend until PROJECT_IDS is updated.
+// Do not rename them. Add new ids there too.
 export type Project = {
   id: string
   name: string

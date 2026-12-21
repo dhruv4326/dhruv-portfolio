@@ -13,6 +13,10 @@ MISTRAL_MODEL = os.getenv("MISTRAL_MODEL", "mistral-small-latest")
 MISTRAL_URL = "https://api.mistral.ai/v1"
 LLM_KEY = "MISTRAL_API_KEY" if LLM_PROVIDER == "mistral" else "ANTHROPIC_API_KEY"
 MAX_CALL_SECONDS = int(os.getenv("MAX_CALL_SECONDS", "300"))
+# Site-wide caps per UTC day, so a bot or a busy day cannot use up the API credit.
+MAX_CALLS_PER_HOUR = int(os.getenv("MAX_CALLS_PER_HOUR", "5"))  # per visitor
+MAX_CALLS_PER_DAY = int(os.getenv("MAX_CALLS_PER_DAY", "40"))  # whole site
+MAX_CHATS_PER_DAY = int(os.getenv("MAX_CHATS_PER_DAY", "500"))
 PROFILE_PATH = BACKEND / "app" / "profile.md"
 DB_PATH = BACKEND / "data" / "messages.db"
 

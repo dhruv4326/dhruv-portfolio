@@ -7,7 +7,7 @@ Lines marked TODO are unknown: fill them in or delete them before the agent uses
 Dhruv is a software engineer working on generative AI and backend systems, with a Bachelor of Engineering in Computer Science.
 
 ## Experience
-### Software Engineer Intern (Gen AI / Backend), Prismberry Technologies, April 2026 to present
+### Software Engineer (Gen AI / Backend), Prismberry Technologies, April 2026 to present
 TODO: confirm what you are allowed to share publicly about this work.
 
 - Built AgentIQ, an enterprise AI agent platform for asking questions of databases in natural language.
@@ -21,6 +21,10 @@ TODO: confirm what you are allowed to share publicly about this work.
 TODO: what did you personally build in the voice agent?
 
 ## Projects
+### SHL Recommender
+Recommends assessments from a 377-item catalogue for a given job description.
+Built with FastAPI, Gemini and Pinecone. Live demo: shl-recommender-green.vercel.app. Code: github.com/dhruv4326/shl-recommender
+
 ### AI Support Agent (RAG system)
 Question answering over PDFs, with event-driven ingestion, Qdrant semantic search, grounded responses and REST APIs.
 Built with FastAPI, Qdrant, OpenAI, Inngest, Railway and Streamlit.

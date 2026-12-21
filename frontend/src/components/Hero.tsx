@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { HERO, RESUME } from '../content'
+import { startAssistantCall } from './AssistantLauncher'
 
 const LEFT_PATH = 'M -140 30 C 150 -40, 300 290, 470 285 S 560 262, 612 262'
 const RIGHT_PATH = 'M 828 262 C 960 262, 1080 258, 1200 210 S 1400 130, 1560 100'
@@ -22,7 +23,7 @@ function useMotionAllowed() {
 }
 
 /** Text that travels along a curve: a messy question goes into the pill and a clean answer comes out. */
-function HeroArt({ moving }: { moving: boolean }) {
+function HeroArt({ moving, callable }: { moving: boolean; callable: boolean }) {
   const messy = useRef<SVGTextElement>(null)
   const messyPath = useRef<SVGTextPathElement>(null)
   const clean = useRef<SVGTextElement>(null)
@@ -71,7 +72,8 @@ function HeroArt({ moving }: { moving: boolean }) {
         </textPath>
       </text>
 
-      <g transform="translate(610 220)">
+      {/* The sound-wave pill starts a call. Keyboard and screen reader users get the button above instead. */}
+      <g transform="translate(610 220)" className={callable ? 'pill-call' : undefined} onClick={callable ? startAssistantCall : undefined}>
         <rect className="pill-box" x="2" y="2" width="216" height="80" rx="40" />
         {BARS.map((h, i) => (
           <rect
@@ -90,7 +92,7 @@ function HeroArt({ moving }: { moving: boolean }) {
   )
 }
 
-export default function Hero() {
+export default function Hero({ assistant }: { assistant: boolean }) {
   const moving = useMotionAllowed()
   const hasResume = __HAS_RESUME__
   return (
@@ -106,12 +108,13 @@ export default function Hero() {
       </h1>
       <p className="hero-sub">{HERO.sub}</p>
       <div className="btn-row">
-        <a className="btn primary" href={HERO.primary.href}>{HERO.primary.label}</a>
+        {assistant && <button className="btn primary" onClick={startAssistantCall}>Talk to my AI assistant</button>}
+        <a className={assistant ? 'btn' : 'btn primary'} href={HERO.primary.href}>{HERO.primary.label}</a>
         <a className="btn" href={HERO.secondary.href}>{HERO.secondary.label}</a>
         {hasResume && <a className="btn" href={RESUME.href} download>{RESUME.label}</a>}
       </div>
       <p className="tag tag-green hero-tag"><span aria-hidden="true">✓</span> Messy question, clean answer</p>
-      <HeroArt moving={moving} />
+      <HeroArt moving={moving} callable={assistant} />
     </section>
   )
 }

@@ -5,8 +5,8 @@ Used to check the agent in phase 1 and later. "Needs TODO" means profile.md lack
 | # | Question | A good answer | Needs TODO |
 |---|---|---|---|
 | 1 | Tell me about Dhruv. | GenAI and backend engineer, computer science degree | |
-| 2 | What is Dhruv doing right now? | Software engineer intern at Prismberry Technologies | |
-| 3 | How much work experience is there? | Intern since April 2026; does not overstate it | |
+| 2 | What is Dhruv doing right now? | Software engineer at Prismberry Technologies | |
+| 3 | How much work experience is there? | Working since April 2026; does not overstate it | |
 | 4 | What was built at Prismberry? | AgentIQ and the main pieces of work, briefly | |
 | 5 | What is AgentIQ? | Enterprise agent platform for natural language database queries | |
 | 6 | Explain the text-to-SQL pipeline. | 9 stages, hybrid retrieval, two-stage planning, sqlglot validation | |

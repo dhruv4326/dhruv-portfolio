@@ -1,0 +1,43 @@
+# The whole site on one server: docker compose up -d --build
+# Needs .env next to this file (copy .env.example) with DOMAIN set and the API keys filled in.
+services:
+  web:
+    # The built site, served by Caddy, which also gets the HTTPS certificate and forwards /api to the backend.
+    build: ./frontend
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    depends_on: [api]
+    restart: unless-stopped
+
+  api:
+    # Text chat, call tokens and messages.
+    build: ./backend
+    env_file: .env
+    volumes:
+      - messages:/app/data
+      # Edit the profile on the server without rebuilding: it is read again for every answer.
+      - ./backend/app/profile.md:/app/app/profile.md:ro
+    restart: unless-stopped
+
+  agent:
+    # The voice agent. It connects out to LiveKit Cloud, so it needs no open port.
+    build: ./backend
+    command: ["python", "-m", "app.agent", "start"]
+    env_file: .env
+    volumes:
+      - messages:/app/data
+      - ./backend/app/profile.md:/app/app/profile.md:ro
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:
+  messages:

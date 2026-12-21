@@ -99,3 +99,21 @@ def test_chat_tool_round_trip():
     body = ask(TestClient(create_app(llm)), ("user", "Show Abstractly")).text
     assert '{"ui": {"type": "show_project", "id": "abstractly"}}' in body and "Here it is." in body
     assert sent[1][-1]["content"][0]["tool_use_id"] == "t1"
+
+
+def test_daily_cap_stops_after_the_limit_and_resets_next_day(monkeypatch):
+    from app import limits
+
+    cap = limits.DailyCap(2)
+    assert cap.allow() and cap.allow()
+    assert not cap.allow()
+    cap.day = "2000-01-01"  # pretend the stored day is in the past
+    assert cap.allow()
+
+
+def test_show_project_knows_every_frontend_project():
+    from pathlib import Path
+    import re
+
+    frontend = (Path(__file__).resolve().parents[2] / "frontend" / "src" / "projects.ts").read_text(encoding="utf-8")
+    assert set(re.findall(r"id: '([^']+)'", frontend)) == set(tools.PROJECT_IDS)

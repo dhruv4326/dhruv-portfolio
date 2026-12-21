@@ -1,4 +1,4 @@
-# Voice portfolio
+# Dhruv's portfolio
 
 A portfolio that recruiters can call from the browser to ask about Dhruv, in English or Hindi. It also showcases voice-agent skills.
 
@@ -18,8 +18,8 @@ The frontend is now Dhruv's portfolio site (dhruvsaini.in). The voice assistant 
 - Look: full-width dark and green bands with very large rounded corners, pill tags, slightly tilted labels, outlined lavender buttons, giant "Dhruv" in the footer. The hero is an SVG ribbon of text moving along a curve into a sound-wave pill (messy question left, clean answer right). It stops moving under `prefers-reduced-motion`. Later the pill becomes the call button.
 - Skills band: a curved row of tilted tool tiles (icons from the `simple-icons` dev dependency, only the ones used are bundled; Pinecone, LlamaIndex and LiteLLM have no icon, so they appear only in the pill list) next to a phone-style panel that walks through the AgentIQ pipeline. Code: `components/StackArc.tsx` and `Sections.tsx`. On screens under 900 px the tiles wrap into a grid.
 - All text is in `src/content.ts` (only facts Dhruv supplied; no invented numbers, testimonials or client logos). AgentIQ is shown without screenshots, client names, ticket numbers or internal details.
-- Setting: `VITE_ENABLE_ASSISTANT=true` shows `components/AssistantSection.tsx` (call, chat, timings, leave a message). Default is off. It is lazy-loaded, so when off, `livekit-client` is not downloaded and no `/api` call is made. Set it in `frontend/.env.local` (see `frontend/.env.example`); in Docker use the build argument of the same name.
-- Project ids in `src/projects.ts` must match `PROJECT_IDS` in `backend/app/tools.py` (`agentiq`, `support-agent`, `abstractly`). `shl-recommender` is new on the site and unknown to the backend until `PROJECT_IDS` is updated. The assistant's `show_project` adds the class `shown` to the element with that id (the AgentIQ section or a project card).
+- Assistant: the corner button (`components/AssistantLauncher.tsx`), the hero button and the sound-wave pill start a call. `components/Assistant.tsx` (lazy, with `livekit-client`) shows it in three stages: the page blurs while connecting, then shows the greeting, then a floating call bar once the greeting ends, so highlighted project cards are visible. Errors (mic blocked, limits) show on the call screen with "Type instead". The mic is requested before the call token, so a blocked mic uses no call. "Show chat" / "Prefer typing?" open a full-height side panel; on screens 1100 px and wider the page narrows while it is open. On by default; `VITE_ENABLE_ASSISTANT=false` hides it.
+- Project ids in `src/projects.ts` must match `PROJECT_IDS` in `backend/app/tools.py` (`agentiq`, `support-agent`, `abstractly`). A test checks that both lists match. The assistant's `show_project` adds the class `shown` to the element with that id (the AgentIQ section or a project card).
 - Resume button: appears only when `frontend/public/resume.pdf` exists at build time (`vite.config.ts`). The PDF must not contain the phone number.
 - Deployment: `frontend/Dockerfile` builds the site and serves `dist` with Caddy on Railway's `PORT` (`frontend/Caddyfile`). The image has not been built yet (Docker was not running).
 
