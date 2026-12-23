@@ -64,7 +64,7 @@ Bachelor of Engineering in Computer Science, Chandigarh University, June 2021 to
 - Email: dhruvs2645@gmail.com
 - LinkedIn: linkedin.com/in/dhruv-saini-941228314
 - GitHub: github.com/dhruv4326
-- Resume: the "Resume (PDF)" button on this website. It also has a phone number.
+- Resume: the "Resume" button on this website. It also has a phone number.
 
 ## Rules for the agent
 - Answer only from this profile. If something is not here, say you don't know and suggest emailing Dhruv.
