@@ -88,6 +88,9 @@ function HeroArt({ moving, callable }: { moving: boolean; callable: boolean }) {
           />
         ))}
       </g>
+
+      {/* Dhruv leans on the pill: his elbow rests on its top edge. */}
+      <image className="hero-character" href="/dhruv-character.webp" x="571" y="136" width="92" height="236" />
     </svg>
   )
 }

@@ -20,7 +20,7 @@ The frontend is now Dhruv's portfolio site (dhruvsaini.in). The voice assistant 
 - All text is in `src/content.ts` (only facts Dhruv supplied; no invented numbers, testimonials or client logos). AgentIQ is shown without screenshots, client names, ticket numbers or internal details.
 - Assistant: the corner button (`components/AssistantLauncher.tsx`), the hero button and the sound-wave pill start a call. `components/Assistant.tsx` (lazy, with `livekit-client`) shows it in three stages: the page blurs while connecting, then shows the greeting, then a floating call bar once the greeting ends, so highlighted project cards are visible. Errors (mic blocked, limits) show on the call screen with "Type instead". The mic is requested before the call token, so a blocked mic uses no call. "Show chat" / "Prefer typing?" open a full-height side panel; on screens 1100 px and wider the page narrows while it is open. On by default; `VITE_ENABLE_ASSISTANT=false` hides it.
 - Project ids in `src/projects.ts` must match `PROJECT_IDS` in `backend/app/tools.py` (`agentiq`, `support-agent`, `abstractly`). A test checks that both lists match. The assistant's `show_project` adds the class `shown` to the element with that id (the AgentIQ section or a project card).
-- Resume button: appears only when `frontend/public/resume.pdf` exists at build time (`vite.config.ts`). The PDF must not contain the phone number.
+- Resume button: appears only when `frontend/public/resume.pdf` exists at build time (`vite.config.ts`). Dhruv is fine with the phone number being in the PDF (23 Dec 2026).
 - Deployment: `frontend/Dockerfile` builds the site and serves `dist` with Caddy on Railway's `PORT` (`frontend/Caddyfile`). The image has not been built yet (Docker was not running).
 
 ## Phases
@@ -40,6 +40,5 @@ Next: put the site online (Railway), then "voice agent later": valid Anthropic k
 ## Pending
 - Anthropic API key: needs a Console API key (starts `sk-ant-api`).
 - Profile details (the TODO lines in `backend/app/profile.md`): roles, location, joining date, spoken languages, LinkedIn, GitHub, own part in the AgentIQ voice agent, what may be shared about AgentIQ.
-- Resume button: needs a resume PDF without the phone number.
 - One test call stayed silent after connecting (1 of 4); cause unknown.
 - Job match (recruiter pastes a job description): to discuss later.
