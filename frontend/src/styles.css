@@ -55,7 +55,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02e
 .nav-toggle { display: none; font: 600 16px/1 var(--sans); padding: 12px 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--cream); color: var(--ink); cursor: pointer; }
 
 /* Hero */
-.hero { text-align: center; padding: clamp(56px, 9vw, 110px) var(--pad) clamp(50px, 5.5vw, 100px); overflow: hidden; }
+.hero { text-align: center; padding: clamp(56px, 9vw, 110px) var(--pad) 0; overflow: hidden; }
 .hero h1 { font-size: clamp(50px, 9.4vw, 124px); max-width: 1200px; margin: 0 auto; letter-spacing: -0.035em; }
 .hero h1 .muted { color: #8b897c; }
 .hero h1 .strong { position: relative; display: inline-block; }
@@ -64,10 +64,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02e
 .hero-sub { font-size: clamp(19px, 2.2vw, 24px); font-weight: 500; margin: 36px auto 30px; max-width: 640px; }
 .hero-tag { margin-top: 56px; }
 /* Pulled up so the pill sits close to the tag; clicks go through its empty area to the buttons above. */
-.hero-art { display: block; width: calc(100% + 2 * var(--pad)); margin: clamp(-104px, -46px - 5vw, -72px) calc(-1 * var(--pad)) 0; height: clamp(250px, 25vw, 360px); overflow: visible; pointer-events: none; }
+.hero-art { display: block; width: calc(100% + 2 * var(--pad)); margin: clamp(-118px, -60px - 5vw, -80px) calc(-1 * var(--pad)) 0; height: clamp(250px, 25vw, 360px); overflow: visible; pointer-events: none; }
 /* Short laptop screens: less space, so the whole hero fits. */
 @media (min-width: 901px) and (max-height: 760px) { .hero { padding-top: 36px; } .hero-sub { margin: 22px auto 20px; } .hero-tag { margin-top: 34px; } }
-.hero-character { pointer-events: none; }
 .ribbon-messy { font: 500 26px var(--sans); fill: #6c6a5d; }
 .ribbon-clean { font: 600 26px var(--sans); fill: var(--cream); }
 .ribbon-band { fill: none; stroke: var(--ink); stroke-width: 50px; }
