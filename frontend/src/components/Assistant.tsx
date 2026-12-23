@@ -5,6 +5,7 @@ import { useCall } from '../useCall'
 import { CallCard, CallOrb, type Request } from './AssistantLauncher'
 import Glass from './Glass'
 import './assistant.css'
+import RichText from './RichText'
 
 // The AI assistant, loaded on first use (or when the page is idle) so livekit-client is not in the first load.
 // A call goes through three stages:
@@ -315,7 +316,7 @@ function Log({ lines, open, children }: { lines: Line[]; open: boolean; children
   return (
     <div className="log" ref={log} aria-live="polite">
       {lines.map((line) => (
-        <div key={line.id} className={`message ${line.role}`}>{line.text}</div>
+        <div key={line.id} className={`message ${line.role}`}>{line.role === 'bot' ? <RichText text={line.text} /> : line.text}</div>
       ))}
       {children}
     </div>
