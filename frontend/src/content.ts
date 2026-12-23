@@ -104,6 +104,6 @@ export const CONTACT_SECTION = {
   ],
 }
 
-export const RESUME = { label: 'Resume (PDF)', href: '/resume.pdf' }
+export const RESUME = { label: 'Resume', href: '/resume.pdf' }
 
 export const NO_LINK = 'No public link yet'
