@@ -203,19 +203,40 @@ a.tile:focus-visible { outline: 3px solid var(--lav); outline-offset: 3px; }
 }
 @media (max-width: 520px) { .launcher { right: 12px; bottom: 16px; } }
 
-/* Full-screen call screen: the page blurs while the call connects (also the loading fallback). */
-.call-overlay { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px; text-align: center; background: rgba(255, 255, 235, 0.6); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); animation: overlay-in 0.25s ease-out; }
-@keyframes overlay-in { from { opacity: 0; } }
-.call-overlay h2 { font-size: clamp(34px, 5vw, 56px); margin-top: 28px; }
-.call-overlay p { font-size: clamp(16px, 1.6vw, 19px); color: #4a4a40; max-width: 640px; }
-.call-overlay button { font: 600 17px/1 var(--sans); padding: 13px 26px; border-radius: 999px; border: 2px solid var(--ink); background: var(--cream); color: var(--ink); cursor: pointer; }
-.call-overlay button:disabled { opacity: 0.5; cursor: default; }
-.call-overlay button[aria-pressed='true'] { background: var(--lav); }
-.call-overlay button.end { background: var(--ink); color: var(--cream); }
-.call-overlay button.link { border: 0; background: none; padding: 8px 4px; font-weight: 500; font-size: 15px; text-decoration: underline; color: #4a4a40; }
-.call-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
-.call-lang { position: absolute; top: 24px; right: 28px; display: flex; gap: 8px; }
+/* Liquid glass (components/Glass.tsx): a clear, frosted panel with a bright rim. The page stays visible.
+   Only the standard backdrop-filter is written: the build adds the prefixed one, and drops this if both are here. */
+.glass { position: relative; isolation: auto; box-shadow: 0 30px 80px rgba(3, 50, 44, 0.28), 0 6px 18px rgba(26, 26, 26, 0.1); }
+.glass > * { position: relative; }
+.glass > .glass-filter { position: absolute; width: 0; height: 0; }
+.glass > .glass-pane { position: absolute; inset: 0; border-radius: inherit; backdrop-filter: blur(16px) saturate(1.7);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.54) 45%, rgba(255, 255, 255, 0.62));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55), inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.95), inset -1.5px -1.5px 1px rgba(255, 255, 255, 0.75), inset 0 0 26px rgba(255, 255, 255, 0.5); }
+
+/* Full-screen call screen (also the loading fallback): the page stays in view behind a glass card. */
+.call-overlay { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 24px; overflow: hidden; background: rgba(255, 255, 250, 0.22); }
+.call-glow { position: absolute; left: 50%; top: 50%; width: 0; height: 0; animation: glow-in 0.6s ease-out; }
+.call-glow i { position: absolute; width: 380px; height: 380px; margin: -190px; border-radius: 50%; filter: blur(60px); animation: glow-drift 9s ease-in-out infinite alternate; }
+.call-glow i:nth-child(1) { left: -250px; top: -130px; background: rgba(206, 146, 255, 0.42); }
+.call-glow i:nth-child(2) { left: 260px; top: -90px; background: rgba(255, 169, 70, 0.3); animation-delay: -3s; }
+.call-glow i:nth-child(3) { left: 40px; top: 210px; background: rgba(20, 160, 138, 0.26); animation-delay: -6s; }
+@keyframes glow-in { from { opacity: 0; } }
+@keyframes glow-drift { from { transform: translate(-24px, 14px) scale(0.95); } to { transform: translate(28px, -22px) scale(1.1); } }
+.call-card { width: min(620px, 100%); display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 28px 40px 34px; text-align: center; animation: card-in 0.45s cubic-bezier(0.2, 1.3, 0.4, 1); }
+@keyframes card-in { from { transform: translateY(24px) scale(0.94); } }
+.call-overlay h2 { font-size: clamp(32px, 4.4vw, 48px); margin-top: 22px; }
+.call-overlay p { font-size: clamp(16px, 1.5vw, 18px); color: #2f2f28; font-weight: 500; max-width: 500px; }
+.call-overlay button { font: 600 16px/1 var(--sans); padding: 14px 26px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.5); color: var(--ink); cursor: pointer; box-shadow: inset 0 1px 1px #fff, 0 3px 10px rgba(26, 26, 26, 0.12); transition: background 0.15s, transform 0.15s; }
+.call-overlay button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.8); transform: translateY(-1px); }
+.call-overlay button:disabled { opacity: 0.55; cursor: default; }
+.call-overlay button.end, .call-overlay button.end:hover { background: rgba(26, 26, 26, 0.88); border-color: rgba(255, 255, 255, 0.25); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 4px 14px rgba(26, 26, 26, 0.3); color: #fff; }
+.call-overlay button.link, .call-overlay button.link:hover { border: 0; background: none; box-shadow: none; padding: 8px 4px; font-weight: 500; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; color: #2f2f28; }
+.call-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; margin-top: 6px; }
+.call-lang { display: flex; gap: 2px; padding: 4px; margin-bottom: 34px; border-radius: 999px; background: rgba(26, 26, 26, 0.08); box-shadow: inset 0 1px 3px rgba(26, 26, 26, 0.14); }
+.call-overlay .call-lang button { padding: 9px 18px; font-size: 14px; border-color: transparent; background: none; box-shadow: none; }
+.call-overlay .call-lang button[aria-pressed='true'] { background: rgba(255, 255, 255, 0.92); box-shadow: 0 2px 8px rgba(26, 26, 26, 0.16); opacity: 1; }
 .call-overlay .dot { display: inline-block; width: 11px; height: 11px; margin-right: 8px; border-radius: 50%; background: #2fb36b; }
+.call-card .call-orb i { width: 6px; }
+.call-card .call-orb { gap: 6px; width: 164px; height: 164px; margin: 6px 0 12px; background: radial-gradient(circle at 32% 22%, #2ba08f, #04695d 38%, var(--green) 62%, #02332d); box-shadow: inset 0 3px 5px rgba(255, 255, 255, 0.6), inset 0 -10px 24px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(3, 79, 70, 0.4), 0 0 0 14px rgba(255, 255, 255, 0.34), 0 0 0 15px rgba(255, 255, 255, 0.7); animation: none; }
 
 /* The sound-wave circle */
 .call-orb { flex: none; width: 200px; height: 200px; border-radius: 50%; background: var(--green); display: flex; align-items: center; justify-content: center; gap: 7px; box-shadow: 0 0 0 20px rgba(240, 215, 255, 0.85), 0 0 0 44px rgba(240, 215, 255, 0.4); animation: orb-ring 1.8s ease-in-out infinite; }
@@ -227,8 +248,8 @@ a.tile:focus-visible { outline: 3px solid var(--lav); outline-offset: 3px; }
 .call-orb.small i { width: 4px; border-radius: 2px; background: var(--green); animation-play-state: paused; }
 .call-orb.small.live i { animation-play-state: running; }
 @keyframes orb-ring { 50% { box-shadow: 0 0 0 26px rgba(240, 215, 255, 0.85), 0 0 0 58px rgba(240, 215, 255, 0.25); } }
-@media (max-width: 520px) { .call-orb:not(.small) { width: 150px; height: 150px; } .call-lang { top: 14px; right: 14px; } }
-@media (prefers-reduced-motion: reduce) { .launcher, .call-overlay, .call-orb, .call-orb i { animation: none !important; } .launcher { transition: none; } }
+@media (max-width: 520px) { .call-card .call-orb { width: 140px; height: 140px; } .call-card { padding: 22px 18px 26px; } .call-lang { margin-bottom: 24px; } }
+@media (prefers-reduced-motion: reduce) { .launcher, .call-card, .call-glow, .call-glow i, .call-orb, .call-orb i { animation: none !important; } .launcher { transition: none; } }
 
 /* While the chat panel is open on a wide screen, the page narrows so nothing sits behind it. */
 @media (min-width: 1100px) {

@@ -1,4 +1,5 @@
-import { Suspense, lazy, useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState, type ReactNode } from 'react'
+import Glass from './Glass'
 
 // The corner button. It is small and loads with the page. The assistant itself (Assistant.tsx, with
 // livekit-client) loads on first use, or a few seconds after the page settles so a call starts quickly.
@@ -27,13 +28,25 @@ export function CallOrb({ small = false, live = false, still = false }: { small?
   )
 }
 
+/** The glass card of the call screen, with soft colours drifting behind it. */
+export function CallCard({ children }: { children: ReactNode }) {
+  return (
+    <>
+      <div className="call-glow" aria-hidden="true"><i /><i /><i /></div>
+      <Glass className="call-card" radius={44}>{children}</Glass>
+    </>
+  )
+}
+
 /** Shown for the moment it takes to load the assistant after a call was asked for. */
 function LoadingOverlay() {
   return (
     <div className="call-overlay" role="status">
-      <CallOrb />
-      <h2>Connecting to Dhruv's AI…</h2>
-      <p>Allow the microphone when your browser asks.</p>
+      <CallCard>
+        <CallOrb />
+        <h2>Connecting to Dhruv's AI…</h2>
+        <p>Allow the microphone when your browser asks.</p>
+      </CallCard>
     </div>
   )
 }

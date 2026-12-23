@@ -2,7 +2,8 @@ import { FormEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { ask, errorText } from '../chat'
 import type { Lang, Line, Timings, UiEvent } from '../types'
 import { useCall } from '../useCall'
-import { CallOrb, type Request } from './AssistantLauncher'
+import { CallCard, CallOrb, type Request } from './AssistantLauncher'
+import Glass from './Glass'
 import './assistant.css'
 
 // The AI assistant, loaded on first use (or when the page is idle) so livekit-client is not in the first load.
@@ -214,7 +215,7 @@ export default function Assistant({ request, onBusy }: Props) {
       )}
 
       {call.inCall && !overlay && !panelOpen && (
-        <div className="callbar-float" role="region" aria-label="Call with Dhruv's AI">
+        <div className="callbar-dock" role="region" aria-label="Call with Dhruv's AI"><Glass className="callbar-float" radius={38} rim={20} blur={7}>
           <CallOrb small live={call.state === 'speaking'} />
           <div className="cb-text">
             <p className="cb-who">Dhruv's AI · {connected ? call.state : 'connecting'}</p>
@@ -226,7 +227,7 @@ export default function Assistant({ request, onBusy }: Props) {
           <button onClick={openPanel}>Show chat</button>
           <button onClick={call.toggleMute} aria-pressed={call.muted}>{call.muted ? 'Unmute' : 'Mute'}</button>
           <button className="end" onClick={cancelCall}>End</button>
-        </div>
+        </Glass></div>
       )}
 
       <section id="assistant-panel" className="assistant" role="dialog" aria-labelledby="assistant-title" hidden={!panelOpen}>
@@ -344,46 +345,48 @@ function CallOverlay(p: OverlayProps) {
 
   return (
     <div className="call-overlay" role="dialog" aria-modal="true" aria-labelledby="call-title">
-      <div className="call-lang">
-        {(['en', 'hi'] as const).map((code) => (
-          <button key={code} aria-pressed={p.lang === code} disabled={p.connected} onClick={() => p.onLang(code)}>
-            {code === 'en' ? 'English' : 'हिंदी'}
-          </button>
-        ))}
-      </div>
-      <CallOrb live={stage === 'connected'} still={stage === 'error'} />
-      {stage === 'connecting' && (
-        <>
-          <h2 id="call-title">Connecting to Dhruv's AI…</h2>
-          <p>Allow the microphone when your browser asks.</p>
-          <div className="call-actions">
-            <button ref={first} onClick={p.onCancel}>Cancel</button>
-            <button className="link" onClick={p.onType}>Prefer typing? Open text chat</button>
-          </div>
-        </>
-      )}
-      {stage === 'connected' && (
-        <>
-          <h2 id="call-title">Connected. Say hi <span aria-hidden="true">👋</span></h2>
-          <p aria-live="polite"><span className="dot" aria-hidden="true" />{p.caption ? `Dhruv's AI: “${p.caption}”` : 'Listening…'}</p>
-          <div className="call-actions">
-            <button onClick={p.onMute} aria-pressed={p.muted}>{p.muted ? 'Unmute' : 'Mute'}</button>
-            <button className="end" onClick={p.onEnd}>End call</button>
-            <button ref={first} className="link" onClick={p.onBrowse}>Keep talking while I browse</button>
-          </div>
-        </>
-      )}
-      {stage === 'error' && (
-        <>
-          <h2 id="call-title">The call couldn't start</h2>
-          <p role="alert">{p.error}</p>
-          <div className="call-actions">
-            <button ref={first} className="end" onClick={p.onRetry}>Try again</button>
-            <button onClick={p.onType}>Type instead</button>
-            <button className="link" onClick={p.onCancel}>Close</button>
-          </div>
-        </>
-      )}
+      <CallCard>
+        <div className="call-lang">
+          {(['en', 'hi'] as const).map((code) => (
+            <button key={code} aria-pressed={p.lang === code} disabled={p.connected} onClick={() => p.onLang(code)}>
+              {code === 'en' ? 'English' : 'हिंदी'}
+            </button>
+          ))}
+        </div>
+        <CallOrb live={stage === 'connected'} still={stage === 'error'} />
+        {stage === 'connecting' && (
+          <>
+            <h2 id="call-title">Connecting to Dhruv's AI…</h2>
+            <p>Allow the microphone when your browser asks.</p>
+            <div className="call-actions">
+              <button ref={first} onClick={p.onCancel}>Cancel</button>
+              <button className="link" onClick={p.onType}>Prefer typing? Open text chat</button>
+            </div>
+          </>
+        )}
+        {stage === 'connected' && (
+          <>
+            <h2 id="call-title">Connected. Say hi <span aria-hidden="true">👋</span></h2>
+            <p aria-live="polite"><span className="dot" aria-hidden="true" />{p.caption ? `Dhruv's AI: “${p.caption}”` : 'Listening…'}</p>
+            <div className="call-actions">
+              <button onClick={p.onMute} aria-pressed={p.muted}>{p.muted ? 'Unmute' : 'Mute'}</button>
+              <button className="end" onClick={p.onEnd}>End call</button>
+              <button ref={first} className="link" onClick={p.onBrowse}>Keep talking while I browse</button>
+            </div>
+          </>
+        )}
+        {stage === 'error' && (
+          <>
+            <h2 id="call-title">The call couldn't start</h2>
+            <p role="alert">{p.error}</p>
+            <div className="call-actions">
+              <button ref={first} className="end" onClick={p.onRetry}>Try again</button>
+              <button onClick={p.onType}>Type instead</button>
+              <button className="link" onClick={p.onCancel}>Close</button>
+            </div>
+          </>
+        )}
+      </CallCard>
     </div>
   )
 }

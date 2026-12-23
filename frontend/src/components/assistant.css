@@ -2,16 +2,21 @@
    orb are in styles.css because they must show before this file loads. */
 
 /* Floating call bar (stage 3 of a call) */
-.callbar-float { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 40; width: min(860px, calc(100vw - 24px)); display: flex; align-items: center; gap: 14px; padding: 10px 12px; border: 2px solid var(--lav); border-radius: 999px; background: var(--green); color: var(--cream); box-shadow: 0 14px 40px rgba(26, 26, 26, 0.3); animation: bar-in 0.25s ease-out; }
-@keyframes bar-in { from { opacity: 0; transform: translate(-50%, 16px); } }
+.callbar-dock { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 40; width: min(860px, calc(100vw - 24px)); }
+.callbar-float { display: flex; align-items: center; gap: 14px; padding: 11px 14px; color: var(--ink); animation: bar-in 0.35s cubic-bezier(0.2, 1.3, 0.4, 1); }
+/* Denser than the card: the bar sits over dark sections and small text must stay readable. */
+.callbar-float > .glass-pane { background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.68)); }
+@keyframes bar-in { from { transform: translateY(24px); } }
 .callbar-float .cb-text { flex: 1; min-width: 0; }
-.callbar-float .cb-who { font-size: 13px; font-weight: 600; opacity: 0.8; text-transform: none; }
+.callbar-float .cb-who { font-size: 13px; font-weight: 600; text-transform: none; }
 .callbar-float .cb-caption { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.callbar-float .cb-time { font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.9; }
-.callbar-float button { flex: none; font: 600 15px/1 var(--sans); padding: 10px 16px; border-radius: 999px; border: 2px solid var(--lav); background: transparent; color: var(--cream); cursor: pointer; }
-.callbar-float button[aria-pressed='true'], .callbar-float button.end { background: var(--lav); color: var(--ink); }
+.callbar-float .cb-time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.callbar-float button { flex: none; font: 600 15px/1 var(--sans); padding: 11px 17px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.5); color: var(--ink); cursor: pointer; box-shadow: inset 0 1px 1px #fff, 0 2px 8px rgba(26, 26, 26, 0.12); }
+.callbar-float button[aria-pressed='true'] { background: var(--lav); }
+.callbar-float button.end { background: rgba(26, 26, 26, 0.88); border-color: rgba(255, 255, 255, 0.25); box-shadow: none; color: #fff; }
 @media (max-width: 640px) {
-  .callbar-float { flex-wrap: wrap; border-radius: 24px; bottom: 12px; }
+  .callbar-float { flex-wrap: wrap; }
+  .callbar-dock { bottom: 12px; }
   .callbar-float .cb-text { flex-basis: calc(100% - 66px); }
   .callbar-float .cb-time { margin-right: auto; }
 }
