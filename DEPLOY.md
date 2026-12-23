@@ -51,8 +51,8 @@ sudo iptables -I INPUT 6 -p udp --dport 443 -j ACCEPT
 sudo netfilter-persistent save
 
 # The code
-git clone https://github.com/dhruv4326/dhruv-portfolio.git
-cd dhruv-portfolio
+git clone https://github.com/dhruv4326/dhruv-portfolio.git portfolio
+cd portfolio
 cp .env.example .env
 nano .env      # paste the keys, set DOMAIN=dhruvsaini.in, keep MAX_CALLS_PER_HOUR=5
 chmod 600 .env
@@ -69,12 +69,28 @@ docker compose logs -f web     # wait for "certificate obtained successfully", t
 
 Open https://dhruvsaini.in. Check that a text question works and that a call starts.
 
-## Everyday commands (on the server, in ~/dhruv-portfolio)
+## 5. Automatic deploys from GitHub
+
+Every push to `main` runs `.github/workflows/deploy.yml`: the backend tests and the site build, then the server runs `deploy/deploy.sh`, which pulls `main`, rebuilds and checks that the site is healthy. If a test or build fails, the live site stays as it was.
+
+GitHub connects with its own SSH key. To set it up:
+
+1. Create it on your laptop: `ssh-keygen -t ed25519 -N "" -C github-actions-deploy -f github_deploy`
+2. On the server, add the public key to `~/.ssh/authorized_keys` on one line, limited to deploying:
+   `restrict,command="/home/ubuntu/portfolio/deploy/deploy.sh" <contents of github_deploy.pub>`
+3. On GitHub, go to **Settings > Secrets and variables > Actions** and add a repository secret named `DEPLOY_KEY` with the contents of `github_deploy`.
+4. For a new server, update the host key in `deploy.yml` with the first two fields of `/etc/ssh/ssh_host_ed25519_key.pub`.
+
+Don't edit the code on the server: the deploy stops if it finds changes there. `.env` is not in Git, so it is still edited on the server.
+
+To undo a bad change, run `git revert <commit>` on your laptop and push.
+
+## Everyday commands (on the server, in ~/portfolio)
 
 | What | Command |
 |---|---|
-| Ship new code | `git pull && docker compose up -d --build` |
-| Change the profile | edit `backend/app/profile.md`; no restart needed |
+| Ship new code | push to `main`; by hand: `bash deploy/deploy.sh` |
+| Change the profile | edit `backend/app/profile.md` on your laptop and push |
 | Change a key or limit | edit `.env`, then `docker compose up -d` |
 | See logs | `docker compose logs -f api` (or `agent`, `web`) |
 | Read visitor messages | `docker compose exec api python -m scripts.messages` |
