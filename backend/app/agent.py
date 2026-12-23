@@ -3,8 +3,8 @@ import asyncio
 import json
 from typing import Literal
 
-from livekit.agents import Agent, AgentServer, AgentSession, JobContext, JobProcess, cli, function_tool
-from livekit.plugins import anthropic, silero
+from livekit.agents import Agent, AgentServer, AgentSession, JobContext, JobProcess, cli, function_tool, room_io
+from livekit.plugins import anthropic, noise_cancellation, silero
 
 from app import tools
 from app.config import MAX_CALL_SECONDS
@@ -83,9 +83,9 @@ async def entrypoint(ctx: JobContext):
         turn_handling={
             # Decided locally by voice activity, so behaviour is the same wherever LiveKit runs.
             "turn_detection": "vad",
-            # A cough, "hmm" or a single background word does not stop the agent:
-            # it needs 0.6 s of speech and at least 2 transcribed words.
-            "interruption": {"mode": "vad", "min_duration": 0.6, "min_words": 2, "resume_false_interruption": True},
+            # A cough, "hmm" or a short background phrase does not stop the agent:
+            # it needs 0.8 s of speech and at least 3 transcribed words.
+            "interruption": {"mode": "vad", "min_duration": 0.8, "min_words": 3, "resume_false_interruption": True},
         },
     )
 
@@ -103,6 +103,11 @@ async def entrypoint(ctx: JobContext):
     await session.start(
         agent=Agent(instructions=build_prompt("voice", lang), tools=build_tools(send)),
         room=ctx.room,
+        # LiveKit Cloud's background voice cancellation: removes other people talking, TV and street noise
+        # from the caller's audio before voice detection and speech-to-text hear it.
+        room_options=room_io.RoomOptions(
+            audio_input=room_io.AudioInputOptions(noise_cancellation=noise_cancellation.BVC())
+        ),
     )
 
     async def time_limit():
