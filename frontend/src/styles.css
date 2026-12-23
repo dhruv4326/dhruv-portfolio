@@ -63,12 +63,15 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02e
 .hero h1 .strong path { fill: none; stroke: var(--lav); stroke-width: 7; stroke-linecap: round; }
 .hero-sub { font-size: clamp(19px, 2.2vw, 24px); font-weight: 500; margin: 36px auto 30px; max-width: 640px; }
 .hero-tag { margin-top: 56px; }
-.hero-art { display: block; width: calc(100% + 2 * var(--pad)); margin: -4px calc(-1 * var(--pad)) 0; height: clamp(250px, 25vw, 360px); }
+/* Pulled up so the pill sits close to the tag; clicks go through its empty area to the buttons above. */
+.hero-art { display: block; width: calc(100% + 2 * var(--pad)); margin: clamp(-118px, -60px - 5vw, -80px) calc(-1 * var(--pad)) 0; height: clamp(250px, 25vw, 360px); overflow: visible; pointer-events: none; }
+/* Short laptop screens: less space, so the whole hero fits. */
+@media (min-width: 901px) and (max-height: 760px) { .hero { padding-top: 36px; } .hero-sub { margin: 22px auto 20px; } .hero-tag { margin-top: 34px; } }
 .ribbon-messy { font: 500 26px var(--sans); fill: #6c6a5d; }
 .ribbon-clean { font: 600 26px var(--sans); fill: var(--cream); }
 .ribbon-band { fill: none; stroke: var(--ink); stroke-width: 50px; }
 .pill-box { fill: var(--cream); stroke: var(--ink); stroke-width: 4; }
-.pill-call { cursor: pointer; }
+.pill-call { cursor: pointer; pointer-events: auto; }
 .pill-call:hover .pill-box { fill: var(--lav); }
 .pill-bar { fill: var(--ink); transform-box: fill-box; transform-origin: center; animation: beat 1.4s ease-in-out infinite; }
 @keyframes beat { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.4); } }
@@ -85,10 +88,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02e
 .band-green { background: var(--green); color: var(--cream); }
 .band-ink { background: var(--ink); color: var(--cream); overflow: hidden; }
 .band-inner { max-width: 1120px; margin: 0 auto; }
-.giant { font-size: clamp(72px, 15vw, 200px); letter-spacing: -0.04em; margin: 18px 0 0.12em; line-height: 0.95; }
+.giant { font-size: clamp(72px, 15vw, 200px); letter-spacing: -0.04em; margin: 18px 0 0.2em; line-height: 0.95; }
 .section-title { font-size: clamp(40px, 6.4vw, 84px); margin-top: 18px; }
 .lead { font-size: clamp(21px, 2.6vw, 30px); max-width: 28em; margin-top: 18px; font-weight: 500; }
-.fine { margin-top: 12px; font-size: 15px; color: #cfe3de; }
 
 /* AgentIQ cards */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 56px; }
@@ -97,8 +99,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.02e
 .card h3 { font-size: 34px; }
 .card p { font-size: 17px; }
 .card .pill { border-color: var(--lav); color: var(--lav); }
-.mine { margin-top: auto; padding-top: 6px; font-weight: 500; display: flex; gap: 10px; align-items: flex-start; }
-.mine .sticker { flex: none; margin: 2px 4px 0 0; }
+.mine { margin-top: 26px; font-size: clamp(18px, 1.6vw, 21px); font-weight: 600; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.mine .sticker { margin: 0; }
 .flow { display: flex; flex-wrap: wrap; gap: 8px 4px; align-items: center; margin: 6px 0; }
 .flow li { white-space: nowrap; font: 600 15px/1 var(--sans); padding: 11px 16px; border: 2px solid var(--cream); border-radius: 999px; }
 .flow li:not(:last-child)::after { content: '›' / ''; margin-left: 14px; margin-right: -6px; color: var(--orange); font-size: 20px; line-height: 0; }
@@ -183,6 +185,7 @@ a.tile:focus-visible { outline: 3px solid var(--lav); outline-offset: 3px; }
   .brand { font-size: 20px; }
   .btn { padding: 13px 18px; }
   .card, .project { padding: 22px; }
+  .phone { display: none; } /* repeats the pipeline shown above, and the page is long here */
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -193,7 +196,7 @@ a.tile:focus-visible { outline: 3px solid var(--lav); outline-offset: 3px; }
 .band .lead + .btn-row { margin-top: 28px; }
 
 /* Corner button: starts a call with the AI assistant (components/AssistantLauncher.tsx). */
-.launcher { position: fixed; right: 24px; bottom: 24px; z-index: 31; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px 14px 18px; border: 2px solid var(--ink); border-radius: 999px; background: var(--green); color: var(--cream); font: 600 16px/1 var(--sans); cursor: pointer; box-shadow: 0 10px 30px rgba(26, 26, 26, 0.25); transition: transform 0.15s; animation: launcher-hello 2.2s ease-out 1s infinite; }
+.launcher { position: fixed; right: 24px; bottom: 24px; z-index: 31; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px 14px 18px; border: 2px solid var(--cream); border-radius: 999px; background: var(--green); color: var(--cream); font: 600 16px/1 var(--sans); cursor: pointer; box-shadow: 0 10px 30px rgba(26, 26, 26, 0.25); transition: transform 0.15s; animation: launcher-hello 2.2s ease-out 1s infinite; }
 .launcher:hover { transform: translateY(-2px); }
 .launcher svg { width: 22px; height: 22px; fill: var(--lav); }
 /* A lavender ring that grows and fades out, over and over, so the button keeps drawing the eye. */
@@ -201,7 +204,8 @@ a.tile:focus-visible { outline: 3px solid var(--lav); outline-offset: 3px; }
   0% { box-shadow: 0 10px 30px rgba(26, 26, 26, 0.25), 0 0 0 0 rgba(200, 150, 255, 0.85); }
   70%, 100% { box-shadow: 0 10px 30px rgba(26, 26, 26, 0.25), 0 0 0 16px rgba(200, 150, 255, 0); }
 }
-@media (max-width: 520px) { .launcher { right: 12px; bottom: 16px; } }
+/* Phones: only the icon, so it does not cover the text. The button keeps its aria-label. */
+@media (max-width: 520px) { .launcher { right: 14px; bottom: 16px; width: 58px; height: 58px; padding: 0; justify-content: center; } .launcher span { display: none; } }
 
 /* Liquid glass (components/Glass.tsx): a clear, frosted panel with a bright rim. The page stays visible.
    Only the standard backdrop-filter is written: the build adds the prefixed one, and drops this if both are here. */

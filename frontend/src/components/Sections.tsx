@@ -2,15 +2,6 @@ import { ABOUT, AGENTIQ, CONTACT, CONTACT_SECTION, EDUCATION, NO_LINK, PROJECTS_
 import { PROJECTS } from '../projects'
 import StackArc from './StackArc'
 
-function MyWork({ children }: { children: string }) {
-  return (
-    <p className="mine">
-      <span className="sticker">{AGENTIQ.myWork}</span>
-      <span>{children}</span>
-    </p>
-  )
-}
-
 export function About() {
   return (
     <section className="about" id="about" aria-labelledby="about-title">
@@ -33,7 +24,10 @@ export function AgentIQ() {
         <p className="tag tag-light">{AGENTIQ.tag}</p>
         <h2 id="agentiq-title" className="giant">{AGENTIQ.name}</h2>
         <p className="lead">{AGENTIQ.lead}</p>
-        <p className="fine">{AGENTIQ.privacy}</p>
+        <p className="mine">
+          <span className="sticker">{AGENTIQ.myWork.tag}</span>
+          <span>{AGENTIQ.myWork.text}</span>
+        </p>
 
         <div className="cards">
           <article className="card card-wide">
@@ -44,13 +38,13 @@ export function AgentIQ() {
                 <li key={step} className={i === pipeline.steps.length - 1 ? 'last' : ''}>{step}</li>
               ))}
             </ol>
-            <MyWork>{pipeline.mine}</MyWork>
+            <p>{pipeline.mine}</p>
           </article>
 
           <article className="card">
             <h3>{voice.title}</h3>
             <p>{voice.text}</p>
-            <MyWork>{voice.mine}</MyWork>
+            <p>{voice.mine}</p>
           </article>
 
           <article className="card">

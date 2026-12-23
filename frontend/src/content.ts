@@ -43,18 +43,17 @@ export const AGENTIQ = {
   tag: 'Main project',
   name: 'AgentIQ',
   lead: 'An enterprise AI agent platform for asking questions of business data in plain language.',
-  privacy: 'Shown without screenshots, client names, ticket numbers or internal details.',
-  myWork: 'My work',
+  myWork: { tag: 'My work', text: 'I built the features below as a software engineer at Prismberry.' },
   pipeline: {
     title: 'Text-to-SQL pipeline',
     text: 'Hybrid BM25, vector and foreign-key graph retrieval, two-stage LLM planning, and sqlglot validation.',
-    mine: 'Moved its schema retrieval from OpenAI embeddings to an open-source model.',
+    mine: 'I moved its schema retrieval from OpenAI embeddings to an open-source model.',
     steps: ['Question', 'Retrieve', 'Plan', 'Generate SQL', 'Validate', 'Answer'],
   },
   voice: {
     title: 'Voice agent',
     text: 'Talk to the same agent that powers chat, with real-time speech-to-text and spoken replies.',
-    mine: 'Organization API keys, model settings and usage quotas for voice.',
+    mine: 'Includes organization API keys, model settings and usage quotas for voice.',
   },
   tiers: {
     title: 'Model tiers',

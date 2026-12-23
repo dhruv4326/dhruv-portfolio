@@ -13,6 +13,11 @@ TODO: confirm what you are allowed to share publicly about this work.
 - Built AgentIQ, an enterprise AI agent platform for asking questions of databases in natural language.
   - A 9-stage text-to-SQL pipeline with hybrid retrieval (BM25, vector and foreign-key graph), two-stage LLM planning and SQL validation with sqlglot.
   - A voice agent using Sarvam speech-to-text and OpenAI Realtime.
+  - Model tiers (Auto, Fast and Deep) with automatic routing and a credit cap per run.
+  - Prompt caching and intent-based routing.
+  - Temporal workflows for signup and workspace setup.
+  - A metrics engine that explains how each number was calculated.
+  - Integrations: APIs for multiple MCP servers, web search, and charts in chat.
 - Built multi-provider LLM orchestration with LiteLLM and a LangGraph state machine, with SSE streaming and Celery ingestion.
 - Moved embeddings from a hosted OpenAI API to a self-hosted Hugging Face Text Embeddings Inference service on AWS EKS.
 - Deployed open-source embedding and reranking models in place of paid APIs.
