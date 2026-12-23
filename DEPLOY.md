@@ -78,7 +78,7 @@ GitHub connects with its own SSH key. To set it up:
 1. Create it on your laptop: `ssh-keygen -t ed25519 -N "" -C github-actions-deploy -f github_deploy`
 2. On the server, add the public key to `~/.ssh/authorized_keys` on one line, limited to deploying:
    `restrict,command="/home/ubuntu/portfolio/deploy/deploy.sh" <contents of github_deploy.pub>`
-3. On GitHub, go to **Settings > Secrets and variables > Actions** and add a repository secret named `DEPLOY_KEY` with the contents of `github_deploy`.
+3. On GitHub, go to **Settings > Secrets and variables > Actions** and add a repository secret named `DEPLOY_KEY` with the contents of `github_deploy`, or its base64 on one line (`base64 -w0 github_deploy`), which is easier to paste.
 4. For a new server, update the host key in `deploy.yml` with the first two fields of `/etc/ssh/ssh_host_ed25519_key.pub`.
 
 Don't edit the code on the server: the deploy stops if it finds changes there. `.env` is not in Git, so it is still edited on the server.
