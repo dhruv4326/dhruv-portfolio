@@ -39,6 +39,18 @@ function showProject(id: string) {
   card?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'center' })
 }
 
+/** Speech recognition can split what the visitor says into pieces. Show them as one message. */
+function joinSpoken(lines: Line[]): Line[] {
+  const joined: Line[] = []
+  for (const line of lines) {
+    const last = joined.at(-1)
+    if (last?.role === 'me' && last.via === 'call' && line.role === 'me' && line.via === 'call')
+      joined[joined.length - 1] = { ...last, text: `${last.text} ${line.text}` }
+    else joined.push(line)
+  }
+  return joined
+}
+
 function focusLauncher() {
   window.setTimeout(() => document.querySelector<HTMLElement>('.launcher')?.focus(), 0)
 }
@@ -80,7 +92,8 @@ export default function Assistant({ request, onBusy }: Props) {
   const call = useCall(upsert, onUi)
   const connected = CONNECTED.has(call.state)
   const clock = `${Math.floor(call.seconds / 60)}:${String(call.seconds % 60).padStart(2, '0')}`
-  const lastCallLine = [...lines].reverse().find((l) => l.via === 'call')
+  const shownLines = joinSpoken(lines)
+  const lastCallLine = [...shownLines].reverse().find((l) => l.via === 'call')
 
   function startCall(code: Lang = lang) {
     setOverlay(true)
@@ -263,7 +276,7 @@ export default function Assistant({ request, onBusy }: Props) {
         </div>
         {!call.inCall && call.error && <p className="error" role="alert">{call.error}</p>}
 
-        <Log lines={lines} open={panelOpen}>
+        <Log lines={shownLines} open={panelOpen}>
           {lines.length === 1 && (
             <div className="chips">
               {SUGGESTIONS[lang].map((s) => (
