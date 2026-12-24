@@ -12,7 +12,8 @@ def build_stt(lang: str):
     if SPEECH_PROVIDER == "sarvam":
         # codemix keeps the English words that Hindi speakers mix in
         return sarvam.STT(language=LOCALE[lang], mode="codemix" if lang == "hi" else "transcribe")
-    return smallestai.STT(language=lang)
+    # A little under the 1 s that ends the caller's turn (agent.py), so the words arrive in time and in one piece.
+    return smallestai.STT(language=lang, endpointing_timeout_ms=800)
 
 
 def build_llm():
