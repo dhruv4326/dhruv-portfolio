@@ -3,11 +3,12 @@ import asyncio
 import json
 from typing import Literal
 
-from livekit.agents import Agent, AgentServer, AgentSession, JobContext, JobProcess, cli, function_tool, room_io
+from livekit.agents import AgentServer, AgentSession, JobContext, JobProcess, cli, function_tool, room_io
 from livekit.plugins import anthropic, noise_cancellation, silero
 
 from app import tools
 from app.config import MAX_CALL_SECONDS
+from app.noise import CallAgent
 from app.prompt import build_prompt
 from app.providers.voice import build_llm, build_stt, build_tts
 
@@ -101,7 +102,7 @@ async def entrypoint(ctx: JobContext):
             session.say(TROUBLE[lang])
 
     await session.start(
-        agent=Agent(instructions=build_prompt("voice", lang), tools=build_tools(send)),
+        agent=CallAgent(instructions=build_prompt("voice", lang), tools=build_tools(send)),
         room=ctx.room,
         # LiveKit Cloud's background voice cancellation: removes other people talking, TV and street noise
         # from the caller's audio before voice detection and speech-to-text hear it.
