@@ -6,7 +6,7 @@ import time
 
 import aiohttp
 from livekit import rtc
-from livekit.plugins import sarvam
+from livekit.plugins import smallestai
 
 import app.config  # noqa: F401  loads .env
 
@@ -35,7 +35,7 @@ async def main(lang: str):
         room.on("participant_attributes_changed", lambda changed, _p: log("state", changed.get("lk.agent.state", "")))
         await room.connect(join["url"], join["token"])
 
-        tts = sarvam.TTS(target_language_code=f"{lang}-IN", model="bulbul:v3", speaker="priya", http_session=http)
+        tts = smallestai.TTS(language=lang, voice_id="meher", http_session=http)
         speech = await tts.synthesize(QUESTION[lang]).collect()
         source = rtc.AudioSource(speech.sample_rate, speech.num_channels)
         track = rtc.LocalAudioTrack.create_audio_track("mic", source)

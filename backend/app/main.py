@@ -13,7 +13,7 @@ from fastapi.responses import StreamingResponse
 from livekit import api
 from pydantic import BaseModel, Field
 
-from app.config import LLM_KEY, MAX_CALLS_PER_DAY, MAX_CALLS_PER_HOUR, MAX_CHATS_PER_DAY, missing
+from app.config import LLM_KEY, MAX_CALLS_PER_DAY, MAX_CALLS_PER_HOUR, MAX_CHATS_PER_DAY, SPEECH_KEY, missing
 from app.limits import DailyCap, RateLimit
 from app.prompt import build_prompt
 from app.providers.llm import LLM, make_llm
@@ -51,7 +51,7 @@ def create_app(llm: LLM | None = None) -> FastAPI:
         return {
             "status": "ok",
             "chat_missing": missing(LLM_KEY),
-            "call_missing": missing(LLM_KEY, "LIVEKIT_URL", "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET", "SARVAM_API_KEY"),
+            "call_missing": missing(LLM_KEY, "LIVEKIT_URL", "LIVEKIT_API_KEY", "LIVEKIT_API_SECRET", SPEECH_KEY),
         }
 
     @app.post("/api/chat")
