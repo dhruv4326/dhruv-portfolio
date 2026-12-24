@@ -8,7 +8,7 @@ Blueprint (architecture and screen mockup): https://claude.ai/artifact/MYaJaQRdd
 - Backend: Python, FastAPI (call token, limits, text chat). Voice agent: LiveKit Agents.
 - Frontend: React, TypeScript, Vite.
 - LLM: Claude (start with Claude Haiku 5.5), replaceable. Speech-to-text, LLM and text-to-speech each behind a small interface.
-- Speech provider: not chosen. Compare Sarvam and Smallest.ai for Hindi quality and price.
+- Speech provider: Smallest AI. `SPEECH_PROVIDER=sarvam` in `.env` switches back to Sarvam.
 - Knowledge: `backend/app/profile.md` in the prompt. No vector database, no MCP server for editing.
 - Keys stay on the server, in `.env` (never committed).
 
