@@ -50,6 +50,9 @@ sudo iptables -I INPUT 6 -p tcp --dport 443 -j ACCEPT
 sudo iptables -I INPUT 6 -p udp --dport 443 -j ACCEPT
 sudo netfilter-persistent save
 
+# The network shared with other projects on this server
+docker network create edge
+
 # The code
 git clone https://github.com/dhruv4326/dhruv-portfolio.git portfolio
 cd portfolio

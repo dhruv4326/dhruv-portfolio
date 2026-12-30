@@ -37,3 +37,19 @@
 		file_server
 	}
 }
+
+# Insight Prioritization System, a separate project on the same server (~/ips).
+insights.{$DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Robots-Tag noindex
+		-Server
+	}
+
+	# flush_interval -1 sends the live progress straight away.
+	reverse_proxy ips:8010 {
+		flush_interval -1
+	}
+}

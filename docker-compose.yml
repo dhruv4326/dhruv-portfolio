@@ -14,6 +14,8 @@ services:
       - "443:443/udp"
     environment:
       DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+    # "edge" is shared with the other projects on this server, so that Caddy can reach them.
+    networks: [default, edge]
     depends_on: [api]
     restart: unless-stopped
 
@@ -36,6 +38,10 @@ services:
       - messages:/app/data
       - ./backend/app/profile.md:/app/app/profile.md:ro
     restart: unless-stopped
+
+networks:
+  edge:
+    external: true # made once on the server: docker network create edge
 
 volumes:
   caddy_data:
